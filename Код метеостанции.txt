@@ -1,0 +1,129 @@
+#include <SPI.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <DHT.h>
+#include <ThreeWire.h>
+#include <RtcDS1302.h>
+
+// --- OLED ---
+#define OLED_MOSI   11
+#define OLED_CLK    13
+#define OLED_DC      9
+#define OLED_CS     10
+#define OLED_RESET   8
+Adafruit_SSD1306 display(128, 64, &SPI, OLED_DC, OLED_RESET, OLED_CS);
+
+// --- DHT11 ---
+#define DHTPIN 2
+#define DHTTYPE DHT11
+DHT dht(DHTPIN, DHTTYPE);
+
+// --- RTC DS1302 (DAT, CLK, RST) ---
+ThreeWire myWire(4, 3, 5);
+RtcDS1302<ThreeWire> Rtc(myWire);
+
+// --- RGB ---
+#define RED_PIN   6
+#define GREEN_PIN 7
+#define BLUE_PIN  12
+
+void setup() {
+  Serial.begin(9600);
+  dht.begin();
+
+  if(!display.begin(SSD1306_SWITCHCAPVCC)) {
+    Serial.println(F("SSD1306 allocation failed"));
+    for(;;);
+  }
+  display.clearDisplay();
+  display.setTextColor(SSD1306_WHITE);
+
+  Rtc.Begin();
+  Rtc.SetIsRunning(true);
+
+  // ===== УСТАНОВКА ВРЕМЕНИ (раскомментируйте ОДИН РАЗ, загрузите, потом закомментируйте) =====
+  // RtcDateTime manualTime(2026, 12, 5, 15, 30, 0); // Год, месяц, день, час, минута, секунда
+  // Rtc.SetDateTime(manualTime);
+  // Serial.println("Time set!");
+
+  pinMode(RED_PIN, OUTPUT);
+  pinMode(GREEN_PIN, OUTPUT);
+  pinMode(BLUE_PIN, OUTPUT);
+}
+
+void loop() {
+  float temp = dht.readTemperature();
+  float hum = dht.readHumidity();
+  RtcDateTime now = Rtc.GetDateTime();
+
+  // --- Логика цвета ---
+  int r = 0, g = 0, b = 0;
+  if (!isnan(temp) && !isnan(hum)) {
+    if (hum < 30  hum > 70  temp > 30) {
+      r = 255; g = 0; b = 0;       // Красный
+    }
+    else if ((hum >= 30 && hum < 40)  (hum > 60 && hum <= 70)  (temp > 26 && temp <= 30)) {
+      r = 255; g = 255; b = 0;     // Желтый
+    }
+    else if (temp < 18) {
+      r = 0; g = 0; b = 255;       // Синий
+    }
+    else {
+      r = 0; g = 255; b = 0;       // Зеленый
+    }
+  }
+
+  // Если у модуля ОБЩИЙ АНОД — раскомментируйте:
+  // r = 255 - r; g = 255 - g; b = 255 - b;
+
+  analogWrite(RED_PIN, r);
+  analogWrite(GREEN_PIN, g);
+  analogWrite(BLUE_PIN, b);
+
+  // --- Вывод на экран ---
+  display.clearDisplay();
+  display.setTextSize(1);
+
+  // Время
+  display.setCursor(0, 0);
+  display.print("Time: ");
+  if (now.Hour() < 10) display.print("0");
+  display.print(now.Hour()); display.print(":");
+  if (now.Minute() < 10) display.print("0");
+  display.print(now.Minute()); display.print(":");
+  if (now.Second() < 10) display.print("0");
+  display.print(now.Second());
+
+  // Дата
+  display.setCursor(0, 12);
+  display.print("Date: ");
+  display.print(now.Day()); display.print(".");
+  display.print(now.Month()); display.print(".");
+  display.print(now.Year());
+
+  // Температура
+  display.setCursor(0, 26);
+  display.print("Temp: ");
+  if (isnan(temp)) display.print("Err"); else display.print(temp, 1);
+  display.print(" C");
+
+  // Влажность
+  display.setCursor(0, 38);
+  display.print("Hum:  ");
+  if (isnan(hum)) display.print("Err"); else display.print(hum, 1);
+  display.print(" %");
+
+  // Статус
+  display.setCursor(0, 52);
+  display.setTextSize(1);
+  if (hum < 30) display.print("DRY!");
+  else if (hum > 70) display.print("WET!");
+  else if (temp > 30) display.print("HOT!");
+  else if (temp < 18) display.print("COLD");
+  else if ((hum < 40)  (hum > 60)  (temp > 26)) display.print("WARN");
+  else display.print("OK");
+
+  display.display();
+  delay(1000);
+}
