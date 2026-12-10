@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 720" width="1060" height="720">
+  <rect width="1060" height="720" fill="white"/>
+  <g fill="none" stroke="black" stroke-width="2">
+    <!-- Arduino Uno -->
+    <rect x="80" y="60" width="220" height="600"/>
+    <!-- DHT11 -->
+    <rect x="700" y="60" width="200" height="120"/>
+    <!-- OLED -->
+    <rect x="700" y="250" width="200" height="150"/>
+    <!-- DS1302 -->
+    <rect x="700" y="470" width="200" height="180"/>
+
+    <!-- Сигнальные линии -->
+    <line x1="300" y1="120" x2="700" y2="120"/>
+    <line x1="300" y1="340" x2="700" y2="340"/>
+    <line x1="300" y1="370" x2="700" y2="370"/>
+    <line x1="300" y1="560" x2="700" y2="560"/>
+    <line x1="300" y1="590" x2="700" y2="590"/>
+    <line x1="300" y1="620" x2="700" y2="620"/>
+
+    <!-- Шина 5V -->
+    <polyline points="300,200 620,200"/>
+    <polyline points="700,90 620,90 620,500 700,500"/>
+    <line x1="620" y1="280" x2="700" y2="280"/>
+
+    <!-- Шина GND -->
+    <polyline points="300,230 660,230"/>
+    <polyline points="700,150 660,150 660,530 700,530"/>
+    <line x1="660" y1="310" x2="700" y2="310"/>
+
+    <!-- Батарейка DS1302 -->
+    <polyline points="900,540 950,540 950,580"/>
+    <line x1="932" y1="580" x2="968" y2="580"/>
+    <line x1="941" y1="590" x2="959" y2="590" stroke-width="4"/>
+    <line x1="950" y1="590" x2="950" y2="630"/>
+    <line x1="935" y1="630" x2="965" y2="630"/>
+    <line x1="941" y1="637" x2="959" y2="637"/>
+    <line x1="946" y1="644" x2="954" y2="644"/>
+  </g>
+
+  <!-- Точки соединений -->
+  <g fill="black">
+    <circle cx="620" cy="200" r="4"/>
+    <circle cx="620" cy="280" r="4"/>
+    <circle cx="660" cy="230" r="4"/>
+    <circle cx="660" cy="310" r="4"/>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="black">
+    <!-- Заголовки -->
+    <text x="190" y="90" text-anchor="middle" font-weight="bold" font-size="16">ARDUINO UNO</text>
+    <text x="830" y="125" text-anchor="middle" font-weight="bold" font-size="16">DHT11</text>
+    <text x="830" y="322" text-anchor="middle" font-weight="bold" font-size="16">OLED</text>
+    <text x="830" y="342" text-anchor="middle" font-size="12">SSD1306, I2C</text>
+    <text x="830" y="600" text-anchor="middle" font-weight="bold" font-size="16">DS1302</text>
+    <text x="830" y="620" text-anchor="middle" font-size="12">RTC</text>
+
+    <!-- Контакты Arduino -->
+    <g text-anchor="end">
+      <text x="290" y="125">D2</text>
+      <text x="290" y="205">5V</text>
+      <text x="290" y="235">GND</text>
+      <text x="290" y="345">A4 (SDA)</text>
+      <text x="290" y="375">A5 (SCL)</text>
+      <text x="290" y="565">D5</text>
+      <text x="290" y="595">D6</text>
+      <text x="290" y="625">D7</text>
+      <text x="890" y="545">VBAT</text>
+    </g>
+
+    <!-- Контакты DHT11 -->
+    <text x="710" y="95">VCC</text>
+    <text x="710" y="125">DATA</text>
+    <text x="710" y="155">GND</text>
+
+    <!-- Контакты OLED -->
+    <text x="710" y="285">VCC</text>
+    <text x="710" y="315">GND</text>
+    <text x="710" y="345">SDA</text>
+    <text x="710" y="375">SCL</text>
+
+    <!-- Контакты DS1302 -->
+    <text x="710" y="505">VCC</text>
+    <text x="710" y="535">GND</text>
+    <text x="710" y="565">CLK</text>
+    <text x="710" y="595">DAT</text>
+    <text x="710" y="625">RST</text>
+
+    <!-- Подписи -->
+    <text x="975" y="590" font-size="12">CR2032</text>
+    <text x="975" y="605" font-size="12">3 V</text>
+    <text x="600" y="194" text-anchor="end" font-size="12">+5V</text>
+    <text x="600" y="246" text-anchor="end" font-size="12">GND</text>
+  </g>
+</svg>
